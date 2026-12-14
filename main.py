@@ -61,11 +61,11 @@ class CLI:
     def __init__(self):
         """Retrieves all input data needed. Controls input and creates 
         Globe object. Runs simulations and graphics"""
-        self.radius = input('Ange en radie mellan 10 och 35 för klotet:')
-        self.source_x = input('Ange ljuskällans x-värde:')
-        self.source_y = input('Ange ljuskällans y-värde:')
-        self.file = input('Ange en fil att inskriva klotet, lämna blankt för att endast inskriva klotet i terminalen:')
-        self.graphics = input('Vill du plotta klotet med grafik? (y/n):')
+        self.radius = input('Give a radius between 10 and 35 for the globe:')
+        self.source_x = input('Give an x-value for the light source between -10 and 10:')
+        self.source_y = input('Give a y-value for the light source between -10 and 10:')
+        self.file = input('Insert a file to inscribe the globe, leave blank to plot the globe in the terminal:')
+        self.graphics = input('Would you like to plot the globe with graphics?? (y/n):')
         if self.parse_input():
             self.source = (self.source_x, self.source_y)
             self.globe = Globe(self.radius, self.source, X/2, Y/2)
@@ -92,17 +92,17 @@ class CLI:
             self.source_y = int(self.source_y)
             if 10 > self.radius or self.radius > 35: raise
         except:
-            print('Vänligen ange heltal till klotet inom godkänt intervall.')
+            print('Please insert an integer within the approved interval.')
             return False
         try:
             z_zero = sqrt(self.radius**2-self.source_x**2-self.source_y**2)
         except:
-            print('Din ljuskälla ligger felaktigt. Vänligen ange giltiga indata till ljuskällan.')
+            print('Your light source is incorrectly positioned. Please insert coordinates within the approved interval')
             return False
         if self.graphics == 'y' or self.graphics == 'n':
             pass
         else:
-            print('Vänligen ange om du vill plotta kloted med grafik med y/n.')
+            print('Please specify if you would like the globe plotted with y/n.')
             return False
         return True
             
